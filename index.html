@@ -12,6 +12,11 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <style>
+    ::-moz-selection, ::selection {
+      background-color: transparent;
+      color: #000;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -19,7 +24,7 @@
       height: 100%;
       overflow: hidden;
     }
-    video {
+    #monsterVideo {
       position: absolute;
       top: 50%;
       left: 50%;
@@ -29,13 +34,36 @@
   </style>
 </head>
 <body>
-  <video id="monsterVideo" autoplay muted loop playsinline>
-    <source src="LagMonsterOfficial.mp4" type="video/mp4">
+  <!-- <video id="monsterVideo" autoplay muted loop playsinline>
+    <source  type="video/mp4" id="videoSource">
     YOUR TAKING TOO LONG
-  </video>
+  </video> -->
+  <img id="monsterVideo">
   <audio id="ominousSound" src="snd_ominous.ogg"></audio>
 
-  <script>
+  <!-- <script src="index.js"></script> -->
+  <script im too lazy to spoiler this one>
+    const FILES = {
+      "s.thelag.monster":"bigwalk.gif",
+      "s.bigwalk.gay":"nene.gif",
+      "s.nene.gay":"deltarune.gif",
+      "s.deltarune.gay":"smots.gif",
+      "s.smots.gay":"spumper.gif",
+      "s.spumper.site":"lightners.gif",
+      "s.lightners.live":"copyright.gif",
+      "s.copyright.horse":"shrimp.gif"
+    };
+
+    let file = "panels/bigwalk.gif";
+
+    const host = window.location.host;
+
+    if (host in FILES) {
+      file = `panels/${FILES[host]}`;
+    }
+
+    document.getElementById("monsterVideo").src = file;
+
     document.body.addEventListener('click', () => {
       const sound = document.getElementById('ominousSound');
       if (sound.paused) {
